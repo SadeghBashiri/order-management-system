@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             version="3.1"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+    <persistence-unit name="myPU" transaction-type="RESOURCE_LOCAL">
+<!--        <class>com.example.User</class>-->
+
+        <class>org.order.domains.Customer</class>
+        <class>org.order.domains.Product</class>
+        <class>org.order.domains.Order</class>
+        <class>org.order.domains.OrderItem</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <!-- JDBC config -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+<!--            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:test_db;DB_CLOSE_DELAY=-1"/>-->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:file:./data/test_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- Hibernate options -->
+            <property name="hibernate.hbm2ddl.auto" value="create"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <property name="hibernate.hbm2ddl.import_files" value="import.sql"/>
+        </properties>
+    </persistence-unit>
+</persistence>
