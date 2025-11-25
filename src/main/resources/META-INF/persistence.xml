@@ -11,6 +11,9 @@
         <class>org.order.domains.Product</class>
         <class>org.order.domains.Order</class>
         <class>org.order.domains.OrderItem</class>
+        <class>org.order.domains.Category</class>
+        <class>org.order.domains.Campaign</class>
+        <class>org.order.domains.InventoryTransaction</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>
             <!-- JDBC config -->

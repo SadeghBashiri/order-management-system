@@ -1,28 +1,51 @@
--- ------------------------------
+-- ==========================
+-- Categories
+-- ==========================
+INSERT INTO categories (id, name, parent_id, created_at, updated_at) VALUES (1, 'Electronics', NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO categories (id, name, parent_id, created_at, updated_at) VALUES (2, 'Mobile Phones', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO categories (id, name, parent_id, created_at, updated_at) VALUES (3, 'Laptops', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- ==========================
 -- Customers
--- ------------------------------
-INSERT INTO customers (id, name, email) VALUES (1, 'Ali Reza', 'ali.reza@example.com');
-INSERT INTO customers (id, name, email) VALUES (2, 'Sara Ahmadi', 'sara.ahmadi@example.com');
-INSERT INTO customers (id, name, email) VALUES (3, 'Reza Karimi', 'reza.karimi@example.com');
+-- ==========================
+INSERT INTO customers (id, name, email, created_at, updated_at) VALUES (1, 'Alice', 'alice@example.com', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
--- ------------------------------
+INSERT INTO customers (id, name, email, created_at, updated_at) VALUES (2, 'Bob', 'bob@example.com', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- ==========================
 -- Products
--- ------------------------------
-INSERT INTO products (id, name, price, description) VALUES (1, 'Laptop', 1500.0, 'High-end gaming laptop');
-INSERT INTO products (id, name, price, description) VALUES (2, 'Smartphone', 800.0, 'Latest Android smartphone');
-INSERT INTO products (id, name, price, description) VALUES (3, 'Headphones', 120.0, 'Noise-cancelling headphones');
-INSERT INTO products (id, name, price, description) VALUES (4, 'Monitor', 300.0, '27-inch 4K monitor');
+-- ==========================
+INSERT INTO products (id, name, price, expiration_date, description, category_id, created_at, updated_at) VALUES (1, 'iPhone 15', 1200, '2026-12-31', 'Latest iPhone model', 2, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
--- ------------------------------
+INSERT INTO products (id, name, price, expiration_date, description, category_id, created_at, updated_at) VALUES (2, 'MacBook Pro', 2500, '2027-12-31', 'Powerful laptop', 3, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- ==========================
+-- Product Images
+-- ==========================
+INSERT INTO product_images (product_id, image_url) VALUES (1, 'https://example.com/images/iphone15-1.jpg');
+INSERT INTO product_images (product_id, image_url) VALUES (1, 'https://example.com/images/iphone15-2.jpg');
+INSERT INTO product_images (product_id, image_url) VALUES (2, 'https://example.com/images/macbookpro.jpg');
+
+-- ==========================
 -- Orders
--- ------------------------------
-INSERT INTO orders (id, customer_id, order_date, status) VALUES (1, 1, '2025-10-28T10:30:00', 'NEW');
-INSERT INTO orders (id, customer_id, order_date, status) VALUES (2, 2, '2025-10-28T11:00:00', 'NEW');
+-- ==========================
+INSERT INTO orders (id, customer_id, order_date, status, total_amount, tax, shipping_cost, created_at, updated_at) VALUES (1, 1, CURRENT_TIMESTAMP, 'NEW', 1200, 100, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
--- ------------------------------
+-- ==========================
 -- Order Items
--- ------------------------------
-INSERT INTO order_items (id, order_id, product_id, quantity, unit_price) VALUES (1, 1, 1, 1, 1500.0);
-INSERT INTO order_items (id, order_id, product_id, quantity, unit_price) VALUES (2, 1, 3, 2, 120.0);
-INSERT INTO order_items (id, order_id, product_id, quantity, unit_price) VALUES (3, 2, 2, 1, 800.0);
-INSERT INTO order_items (id, order_id, product_id, quantity, unit_price) VALUES (4, 2, 4, 1, 300.0);
+-- ==========================
+INSERT INTO order_items (id, order_id, product_id, quantity, unit_price, created_at, updated_at) VALUES (1, 1, 1, 1, 1200, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- ==========================
+-- Campaigns
+-- ==========================
+INSERT INTO campaigns (id, name, category_id, discount_amount, discount_type, start_date, end_date, created_at, updated_at) VALUES (1, 'Black Friday', 2, 100, 'FIXED', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '7' DAY, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- ==========================
+-- Inventory Transactions
+-- ==========================
+INSERT INTO inventory_transactions (id, product_id, quantity, type, order_id, transaction_date, created_at, updated_at) VALUES (1, 1, 10, 'IN', NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO inventory_transactions (id, product_id, quantity, type, order_id, transaction_date, created_at, updated_at) VALUES (2, 1, 1, 'OUT', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

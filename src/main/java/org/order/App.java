@@ -23,7 +23,7 @@ public class App {
 //        customerService.saveOne(customer);
 //
 //        customerService.findAll(Customer.class).forEach(System.out::println);
-        Optional<Customer> customer = customerService.findById(Customer.class, 1L);
-        System.out.println(customer.get());
+//        Optional<Customer> customer = customerService.findById(Customer.class, 1L);
+//        System.out.println(customer.get());
     }
 }

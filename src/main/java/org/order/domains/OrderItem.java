@@ -3,6 +3,8 @@ package org.order.domains;
 import jakarta.persistence.*;
 import org.order.base.domains.BaseEntity;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "order_items")
 public class OrderItem extends BaseEntity<Long> {
@@ -19,11 +21,15 @@ public class OrderItem extends BaseEntity<Long> {
     private int quantity;
 
     @Column(name = "unit_price", nullable = false)
-    private double unitPrice;
+    private BigDecimal unitPrice;
 
-    public double getTotalPrice() {
-        return quantity * unitPrice;
+    public BigDecimal getTotalPrice() {
+        if (unitPrice == null) {
+            return BigDecimal.ZERO;
+        }
+        return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }
+
 
     public Order getOrder() {
         return order;
@@ -49,11 +55,11 @@ public class OrderItem extends BaseEntity<Long> {
         this.quantity = quantity;
     }
 
-    public double getUnitPrice() {
+    public BigDecimal getUnitPrice() {
         return unitPrice;
     }
 
-    public void setUnitPrice(double unitPrice) {
+    public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
     }
 }
